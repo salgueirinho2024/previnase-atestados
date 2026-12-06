@@ -1,49 +1,65 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0c1410">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="stylesheet" href="style.css">
-<title>Entrar | Previna-se Atestados</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#112019">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="login.css">
+  <title>Entrar | Previna-se Atestados</title>
 </head>
-<body class="login-page previna-login">
-<main class="login-container">
-  <section class="login-brand" aria-labelledby="brand-title">
-    <div class="brand-content">
-      <img class="previna-mark" src="logo.png" alt="" width="64" height="64">
-      <p class="system-label">Previna-se</p>
-      <h1 id="brand-title">Controle de<br>atestados e<br>afastamentos.</h1>
-      <p class="brand-subtitle">Registre atestados, acompanhe afastamentos e consulte o histórico da sua equipe.</p>
-      <ul class="brand-features">
-        <li>Registro e consulta de atestados</li>
-        <li>Histórico por colaborador</li>
-        <li>Relatórios por período</li>
-      </ul>
-    </div>
-  </section>
-  <section class="login-form-container" aria-labelledby="login-title">
-    <form class="login-form" id="login-form" method="post">
-      <div class="form-header">
-        <div class="form-logo-mobile"><img src="logo.png" alt="" width="35" height="35"> Previna-se Atestados</div>
-        <h2 id="login-title">Acesse sua conta</h2>
-        <p>Entre com suas credenciais para continuar.</p>
+<body>
+  <main class="access-layout">
+    <section class="access-panel" aria-labelledby="login-title">
+      <header class="brand">
+        <img src="logo.png" width="42" height="42" alt="">
+        <span>Previna-se <strong>Atestados</strong></span>
+      </header>
+
+      <div class="access-content">
+        <h1 id="login-title">Acesse sua<br>conta<span>.</span></h1>
+        <p>Entre para gerenciar atestados e afastamentos.</p>
+
+        <form id="login-form" method="post">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
+
+          <label for="senha">Senha</label>
+          <div class="password-field">
+            <input id="senha" type="password" autocomplete="current-password" required>
+            <button id="toggle-password" type="button" aria-controls="senha" aria-pressed="false">Mostrar</button>
+          </div>
+
+          <p id="login-error" class="login-message" role="alert" hidden></p>
+          <button class="submit-button" type="submit">Entrar</button>
+          <noscript><p>Ative o JavaScript para acessar sua conta.</p></noscript>
+        </form>
       </div>
-      <div class="form-group">
-        <label for="email">E-mail</label>
-        <input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
+      <footer><a href="https://previna-se.site/">Voltar ao site da Previna-se</a></footer>
+    </section>
+
+    <aside class="visual-panel" aria-labelledby="visual-title">
+      <div class="visual-copy">
+        <p>Gestão de atestados</p>
+        <h2>Atestados, históricos<br>e afastamentos.</h2>
       </div>
-      <div class="form-group">
-        <label for="senha">Senha</label>
-        <input id="senha" type="password" autocomplete="current-password" required>
+      <div class="illustration" aria-hidden="true">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="document document-back"></div>
+        <div class="document document-front">
+          <span class="document-mark"></span>
+          <div class="document-title"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+        </div>
+        <div class="document-check"></div>
       </div>
-      <button class="btn-login" type="submit">Entrar</button>
-      <a class="back-home" href="https://previna-se.site/">Voltar ao site da Previna-se</a>
-    </form>
-  </section>
-</main>
-<script type="module" src="app.js"></script>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

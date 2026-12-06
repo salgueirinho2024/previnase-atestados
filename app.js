@@ -85,14 +85,24 @@ window.login = async function () {
   try {
     await signInWithEmailAndPassword(auth, email, senha);
     window.location.href = "dashboard.html";
-  } catch (e) {
-    alert("Erro ao entrar: " + e.message);
+  } catch (error) {
+    const field = document.getElementById("login-error");
+    const messages = {
+      "auth/invalid-credential": "Confira o e-mail e a senha e tente de novo.",
+      "auth/invalid-email": "Confira o endereço de e-mail.",
+      "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco antes de tentar de novo.",
+      "auth/network-request-failed": "A conexão falhou. Confira sua internet e tente de novo.",
+    };
+    field.textContent = messages[error.code] || "Não foi possível entrar. Tente de novo ou fale com o responsável pelo acesso.";
+    field.hidden = false;
   }
 };
 
 document.getElementById("login-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button[type=submit]");
+  const error = document.getElementById("login-error");
+  error.hidden = true;
   button.disabled = true;
   button.textContent = "Entrando…";
   try {
@@ -101,6 +111,15 @@ document.getElementById("login-form")?.addEventListener("submit", async (event) 
     button.disabled = false;
     button.textContent = "Entrar";
   }
+});
+
+document.getElementById("toggle-password")?.addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const password = document.getElementById("senha");
+  const visible = password.type === "password";
+  password.type = visible ? "text" : "password";
+  button.textContent = visible ? "Ocultar" : "Mostrar";
+  button.setAttribute("aria-pressed", String(visible));
 });
 
 window.verificarAuth = () =>
