@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de atestados | Previna-se Atestados</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body onload="verificarAuth()">
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-box">
+      <div class="logo-icon"><img src="logo.png" width="34" height="34" alt=""></div>
+      <div>
+        <strong>Previna-se</strong>
+        <p>Gestão de atestados</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="dashboard.html">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        Dashboard
+      </a>
+      <a class="active">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Cadastro
+      </a>
+      <a href="funcionarios.html">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Funcionários
+      </a>
+      <a href="relatorios.html">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="currentColor" stroke-width="1.5" rx="2"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Relatórios
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userInitial">U</div>
+      <div class="user-info">
+        <span id="userEmail">usuário</span>
+        <button onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Cadastro de Atestado</h2>
+        <p class="page-sub">Registre novos afastamentos e gerencie os existentes</p>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="card card-form">
+      <div class="card-header">
+        <h3>Novo Registro de Afastamento</h3>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>Mês de Referência</label>
+          <select id="mes">
+            <option value="Abril">Abril</option><option value="Maio">Maio</option>
+            <option value="Junho">Junho</option><option value="Julho">Julho</option>
+            <option value="Agosto">Agosto</option><option value="Setembro">Setembro</option>
+            <option value="Outubro">Outubro</option><option value="Novembro">Novembro</option>
+            <option value="Dezembro">Dezembro</option><option value="Janeiro">Janeiro</option>
+            <option value="Fevereiro">Fevereiro</option><option value="Março">Março</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ano</label>
+          <input id="ano" type="number" placeholder="2026" value="2026">
+        </div>
+        <div class="form-group">
+          <label>Data do Atestado</label>
+          <input id="data_cadastro" type="date">
+        </div>
+      </div>
+
+      <div class="form-section-label">Dados do Funcionário</div>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>Matrícula</label>
+          <input id="matricula" placeholder="Ex: 12345">
+        </div>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input id="nome" placeholder="Nome do Funcionário">
+        </div>
+        <div class="form-group">
+          <label>CPF (opcional)</label>
+          <input id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)">
+        </div>
+        <div class="form-group">
+          <label>Cargo (opcional)</label>
+          <input id="cargo" placeholder="Ex: Operador">
+        </div>
+        <div class="form-group">
+          <label>Setor</label>
+          <select id="setor">
+            <option value="">Selecione o setor</option>
+            <option value="ADM">Administrativo</option>
+            <option value="AGRICOLA">Agrícola</option>
+            <option value="OFICINA">Oficina</option>
+            <option value="INDUSTRIA">Indústria</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Região (opcional)</label>
+          <input id="regiao" placeholder="Ex: Norte, Sul...">
+        </div>
+      </div>
+
+      <div class="form-section-label">Dados do Atestado</div>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>Tipo de Atestado</label>
+<select id="tipo_atestado">
+  <option value="Médico">Médico</option>
+  <option value="Odontológico">Odontológico</option>
+  <option value="Exames">Exames</option>
+  <option value="Retorno ao Trabalho">Retorno ao Trabalho</option>
+  <option value="Acidente">Acidente</option>
+</select>
+        </div>
+        <div class="form-group">
+          <label>Dias / Horas de Afastamento</label>
+          <input id="dias" placeholder="Ex: 2 ou 4h" min="0">
+        </div>
+        <div class="form-group">
+          <label>Qtd de Atestados</label>
+          <input id="atestado" type="number" placeholder="Quantidade" min="0">
+        </div>
+        <div class="form-group">
+          <label>CID (opcional)</label>
+          <input id="cid" placeholder="Ex: J11, M54">
+        </div>
+        <div class="form-group">
+          <label>Médico / Laboratório (opcional)</label>
+          <input id="medico_crm" placeholder="Dr. Nome — CRM 12345 ou Nome do Laboratório">
+        </div>
+        <div class="form-group">
+          <label>Data do Término (opcional)</label>
+          <input id="data_retorno" type="date">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" onclick="limparFormulario()">Limpar</button>
+        <button class="btn-primary" onclick="salvarAtestado()">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Salvar Registro
+        </button>
+      </div>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Lista de Registros</h3>
+        <div class="filter-row">
+          <input id="filtro_nome" placeholder="🔍 Buscar por nome..." oninput="listarFuncionarios()" style="width:200px">
+          <select id="filtro_tipo" onchange="listarFuncionarios()" style="width:160px">
+            <option value="">Todos os tipos</option>
+            <option value="Médico">Médico</option>
+            <option value="Odontológico">Odontológico</option>
+            <option value="Exames">Exames</option>
+            <option value="Retorno ao Trabalho">Retorno ao Trabalho</option>
+            <option value="Acidente">Acidente</option>
+          </select>
+          <select id="filtro_setor_lista" onchange="listarFuncionarios()" style="width:140px">
+            <option value="">Todos setores</option>
+            <option value="ADM">ADM</option>
+            <option value="AGRICOLA">Agrícola</option>
+            <option value="OFICINA">Oficina</option>
+            <option value="INDUSTRIA">Indústria</option>
+          </select>
+          <select id="filtro_mes" style="width:120px">
+            <option value="Abril">Abril</option><option value="Maio">Maio</option>
+            <option value="Junho">Junho</option><option value="Julho">Julho</option>
+            <option value="Agosto">Agosto</option><option value="Setembro">Setembro</option>
+            <option value="Outubro">Outubro</option><option value="Novembro">Novembro</option>
+            <option value="Dezembro">Dezembro</option><option value="Janeiro">Janeiro</option>
+            <option value="Fevereiro">Fevereiro</option><option value="Março">Março</option>
+          </select>
+          <input id="filtro_ano" type="number" style="width:90px" value="2026">
+          <button class="btn-filter" onclick="listarFuncionarios()">Buscar</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nome</th>
+              <th>Setor</th>
+              <th>Região</th>
+              <th>Tipo</th>
+              <th>Dias</th>
+              <th>Atestados</th>
+              <th>CID</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel | Previna-se Atestados</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="initDashboard()">
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo-box">
+      <div class="logo-icon"><img src="logo.png" width="34" height="34" alt=""></div>
+      <div><strong>Previna-se</strong><p>Gestão de atestados</p></div>
+    </div>
+    <nav class="menu">
+      <a class="active">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="cadastro.html">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Cadastro
+      </a>
+      <a href="funcionarios.html">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Funcionários
+      </a>
+      <a href="relatorios.html">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="currentColor" stroke-width="1.5" rx="2"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Relatórios
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userInitial">U</div>
+      <div class="user-info">
+        <span id="userEmail">usuário</span>
+        <button onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Dashboard</h2>
+        <p class="page-sub">Visão geral dos afastamentos — Safra Abril/2026 a Março/2027</p>
+      </div>
+      <div class="filter-row">
+        <select id="mes">
+          <option value="Abril">Abril</option><option value="Maio">Maio</option>
+          <option value="Junho">Junho</option><option value="Julho">Julho</option>
+          <option value="Agosto">Agosto</option><option value="Setembro">Setembro</option>
+          <option value="Outubro">Outubro</option><option value="Novembro">Novembro</option>
+          <option value="Dezembro">Dezembro</option><option value="Janeiro">Janeiro</option>
+          <option value="Fevereiro">Fevereiro</option><option value="Março">Março</option>
+        </select>
+        <input id="ano" type="number" value="2026" style="width:90px">
+        <button class="btn-primary" onclick="carregarDashboard()">Filtrar</button>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="kpi-data"><span class="kpi-label">Total de Registros</span><span class="kpi-value" id="kpi-total">—</span></div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="kpi-data"><span class="kpi-label">Dias de Afastamento</span><span class="kpi-value" id="kpi-dias">—</span></div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2"/><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="kpi-data"><span class="kpi-label">Alertas Gerados</span><span class="kpi-value" id="kpi-alertas">—</span></div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="kpi-data"><span class="kpi-label">Funcionários Afastados</span><span class="kpi-value" id="kpi-funcionarios">—</span></div>
+      </div>
+    </div>
+
+    <!-- ALERTAS AUTOMÁTICOS -->
+    <div class="card" id="card-alertas" style="display:none">
+      <div class="card-header">
+        <h3>⚠️ Alertas Automáticos</h3>
+        <span class="badge-alert" id="badge-alertas">0</span>
+      </div>
+      <div id="lista-alertas"></div>
+    </div>
+
+    <!-- CHARTS ROW 1 -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header"><h3>📊 Ranking Geral — TOP 10</h3><p class="card-sub">Dias de afastamento por funcionário</p></div>
+        <div class="chart-container"><canvas id="chartGeral"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>🏢 Atestados por Setor</h3><p class="card-sub">Distribuição proporcional</p></div>
+        <div class="chart-container"><canvas id="chartSetor"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CHART TIPOS -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header"><h3>📋 Tipos de Atestado</h3><p class="card-sub">Médico, Odontológico, Exames, Comparecimento e Acidentes</p></div>
+        <div class="chart-container"><canvas id="chartTipos"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>📅 Dias da Semana</h3><p class="card-sub">Padrão de afastamentos por dia</p></div>
+        <div class="chart-container"><canvas id="chartDiasSemana"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SETORES -->
+    <div class="cards-setores">
+      <div class="card"><div class="card-header"><h3>👔 Administrativo</h3><p class="card-sub">Top 5</p></div><div class="chart-container"><canvas id="chartADM"></canvas></div></div>
+      <div class="card"><div class="card-header"><h3>🌾 Agrícola</h3><p class="card-sub">Top 5</p></div><div class="chart-container"><canvas id="chartAgricola"></canvas></div></div>
+      <div class="card"><div class="card-header"><h3>🔧 Oficina</h3><p class="card-sub">Top 5</p></div><div class="chart-container"><canvas id="chartOficina"></canvas></div></div>
+      <div class="card"><div class="card-header"><h3>🏭 Indústria</h3><p class="card-sub">Top 5</p></div><div class="chart-container"><canvas id="chartIndustria"></canvas></div></div>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
